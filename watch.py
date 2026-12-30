@@ -2,12 +2,12 @@
 within 10 hours, it stays awake, does each job on time, and hands over to a fresh run before
 GitHub's 6-hour limit. With nothing due, it stops and waits for the timer."""
 import os, subprocess, sys, time
-LIMIT = float(os.environ.get("MAX_MINUTES") or 315)*60; AHEAD = 10*3600; T0 = time.time(); fails = 0
+LIMIT = float(os.environ.get("MAX_MINUTES") or 315)*60; AHEAD = 10*3600; T0 = time.time(); fails = 0; FILES = ("data.json", "results.csv")
 sh = lambda *a: subprocess.run(a, text=True, capture_output=True)
 
 def save():
-    if sh("git", "diff", "--quiet", "data.json").returncode == 0: return
-    sh("git", "commit", "-q", "-m", "Chester update", "data.json")
+    if sh("git", "diff", "--quiet", "HEAD", "--", *FILES).returncode == 0: return
+    sh("git", "commit", "-q", "-m", "Chester update", "--", *FILES)
     for i in range(3):
         if sh("git", "pull", "-q", "--rebase").returncode == 0 and sh("git", "push", "-q").returncode == 0: print("pushed", flush=True); return
         time.sleep(10)
@@ -21,7 +21,7 @@ while True:
         if out != "none": wait = int(out)
         fails = 0
     except Exception as x:
-        fails += 1; print("problem:", x, flush=True); sh("git", "rebase", "--abort"); sh("git", "checkout", "--", "data.json"); out, wait = "retry", 300
+        fails += 1; print("problem:", x, flush=True); sh("git", "rebase", "--abort"); sh("git", "checkout", "--", *FILES); out, wait = "retry", 300
         if fails == 4: sys.exit("four problems in a row")          # GitHub then emails the owner
     if out == "none" or wait > AHEAD: print("nothing due soon, stopping", flush=True); break
     left = LIMIT-(time.time()-T0); print(f"next job in {wait/60:.0f} min", flush=True)

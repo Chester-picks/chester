@@ -4,12 +4,13 @@
   3. Lock: from 9 AM ET on game day (3 hours before earlier kickoffs), save each bot's pick for good.
 A locked pick is never changed. If data is missing or old, Chester waits, and skips the pick at kickoff.
 This program has no login for, or connection to, any sportsbook or exchange."""
-import copy, io, json, os, sys, urllib.request, urllib.error
+import copy, csv, io, json, os, sys, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import pandas as pd
 ET = ZoneInfo("America/New_York"); HERE = Path(__file__).parent; DATA = HERE/"data.json"
+RESULTS = HERE/"results.csv"
 RAW = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 REL = "https://github.com/nflverse/nflverse-data/releases/download/"
 FIRST = (2026, 17)          # week 16 spread picks were made by hand: only its wind picks and grading are automatic
@@ -122,6 +123,30 @@ def college(src, D, now, log):
                 if e["id"] == g["id"] and c["status"]["type"]["name"].startswith("STATUS_FINAL"):
                     pts = {t["homeAway"]: int(t["score"]) for t in c["competitors"]}; g.update(homeScore=pts["home"], awayScore=pts["away"]); log.append(f"college final {g['away']} at {g['home']}")
 
+BOTS = {"two":"Two-Point Bot", "four":"Four-Point Bot", "wind":"Wind Bot", "cfb":"College Chester", "move":"Line-Move Bot"}
+def grade(p, g):
+    """Result of one pick, or None before the final. index.html does the same sum; tests.py proves they agree."""
+    if g["homeScore"] is None or g["awayScore"] is None: return None
+    h, a = g["homeScore"], g["awayScore"]; under = p["kind"] == "under"; home = p["side"] == g["home"]
+    m = p["line"]-(h+a) if under else (h-a if home else a-h)+p["line"]
+    pay = 100/-p["odds"] if p["odds"] < 0 else p["odds"]/100; close = g.get("closeTotal" if under else "closeLine")
+    return dict(result="Win" if m > 0 else "Loss" if m < 0 else "Push", units=pay if m > 0 else -1 if m < 0 else 0,
+                clv=None if close is None else p["line"]-(close if under or not home else -close))
+
+def results(D):
+    """Every locked pick as a spreadsheet, NFL and college together."""
+    out = io.StringIO(); w = csv.writer(out, lineterminator="\n"); C = D.get("college") or {"games": [], "picks": []}
+    w.writerow(["sport", "week", "kickoff", "away", "home", "bot", "pick", "line", "odds", "locked_at", "away_score", "home_score", "result", "units", "beat_close"])
+    rows = []
+    for sport, G, P in (("NFL", D["games"], D["picks"]), ("College", C["games"], C["picks"])):
+        by = {g["id"]: g for g in G}
+        for p in P:
+            if p["status"] != "locked": continue
+            g = by[p["game"]]; r = grade(p, g) or {}
+            rows.append([sport, g.get("week") or g.get("bowl"), g["kick"], g["away"], g["home"], BOTS[p["bot"]], p["side"], p["line"], p["odds"], p["at"], g["awayScore"], g["homeScore"],
+                         r.get("result", "Open"), round(r["units"], 3) if r else "", "" if r.get("clv") is None else round(r["clv"], 1)])
+    w.writerows(sorted(rows, key=lambda r: (r[2], r[3], r[5]))); return out.getvalue()
+
 def run(src, D):
     now = src.now(); stamp = now.isoformat(timespec="seconds"); old = copy.deepcopy(D); log = []
     G = src.games(); G = G[G.season >= 2026] if len(G) else G
@@ -205,6 +230,9 @@ def next_due(rows, D, now):
             need = not e.get("done") if auto else r.roof == "outdoors" and e.get("windStatus") != "official"
             if need: T.append(max(lock_time(k)+timedelta(minutes=2), now+timedelta(minutes=20)) if now >= lock_time(k) else lock_time(k)+timedelta(minutes=2))
         if now < k+timedelta(hours=8): T.append(max(k+timedelta(hours=3), now+timedelta(minutes=10)))
+    for g in (D.get("college") or {}).get("games", []):
+        k = datetime.fromisoformat(g["kick"])
+        if g["homeScore"] is None and now < k+timedelta(hours=8): T.append(max(k+timedelta(hours=3), now+timedelta(minutes=10)))
     return min(T, default=None)
 
 class Source(Live):
@@ -220,6 +248,7 @@ if __name__ == "__main__":
     if "--check" in sys.argv: D["updated"] = datetime.now(ET).isoformat(timespec="seconds"); changed = True   # proves saving works
     print("\n".join(log) or "nothing due")
     if changed: DATA.write_text(json.dumps(D, indent=1)+"\n")
+    RESULTS.write_text(results(D))
     print("saved" if changed else "no change")
     if "--check" in sys.argv:
         s = Source(); k = s.now().replace(minute=0, second=0, microsecond=0)+timedelta(hours=6)

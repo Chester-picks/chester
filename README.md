@@ -9,7 +9,9 @@ Chester runs by itself in football season and stays awake when a lock or a final
 - `model.py`: the NFL prediction model
 - `history/`: past seasons the model learns from (nflverse)
 - `index.html`: the page
+- `results.csv`: every locked pick with its result, ready to open in a spreadsheet
+- `tests.py`: runs on every code change and checks grading, locks and the page's math
 
-Data: nflverse (lines, results, stats, injuries) and the National Weather Service (wind).
+Data: nflverse (NFL lines, results, stats, injuries), the National Weather Service (wind), ScoresAndOdds (college lines) and ESPN (college finals, live scores).
 
 To run it by hand: Actions, Chester, Run workflow.
