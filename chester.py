@@ -110,6 +110,18 @@ def wind_only(src, D, rows, byid, now, stamp, log):
         elif not e.get("skip"):
             D["picks"] = [p for p in D["picks"] if p not in mine]; e["skip"] = "No official wind reading before kickoff"; log.append("missed wind "+i)
 
+def college(src, D, now, log):
+    """Finals for the college games, which were picked by hand. ESPN is the only fast source that has them."""
+    C = (D.get("college") or {}).get("games", []); due = [g for g in C if g["homeScore"] is None and now > datetime.fromisoformat(g["kick"])+timedelta(hours=3)]
+    for day in sorted({datetime.fromisoformat(g["kick"]).astimezone(ET).strftime("%Y%m%d") for g in due}):
+        try: ev = json.loads(src.get(f"https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={day}&groups=80&limit=200"))["events"]
+        except Exception as x: log.append(f"college scores {day}: {x}"); continue
+        for g in due:
+            for e in ev:
+                c = e["competitions"][0]
+                if e["id"] == g["id"] and c["status"]["type"]["name"].startswith("STATUS_FINAL"):
+                    pts = {t["homeAway"]: int(t["score"]) for t in c["competitors"]}; g.update(homeScore=pts["home"], awayScore=pts["away"]); log.append(f"college final {g['away']} at {g['home']}")
+
 def run(src, D):
     now = src.now(); stamp = now.isoformat(timespec="seconds"); old = copy.deepcopy(D); log = []
     G = src.games(); G = G[G.season >= 2026] if len(G) else G
@@ -171,12 +183,14 @@ def run(src, D):
                 elif final: e["wait"] = hold; log.append(f"waiting {i}: {hold}")
             D["note"] = "Lines, odds and results from nflverse."; D["linesAt"] = None if age is None else (now-timedelta(hours=age)).isoformat(timespec="seconds")
     if todo and min((r.season, r.week) for r in todo) == (2026, 16): wind_only(src, D, rows, byid, now, stamp, log)
+    college(src, D, now, log)
     # 3. a locked pick can never change, and no lock may be dated after kickoff
     was = [p for p in old["picks"] if p["status"] == "locked"]; isnow = [p for p in D["picks"] if p["status"] == "locked"]
     assert all(p in isnow for p in was), "a locked pick changed: nothing saved"
     assert D.get("early", [])[:len(old.get("early", []))] == old.get("early", []), "an early pick changed: nothing saved"
     for p in isnow:
         if p not in was: assert datetime.fromisoformat(p["at"]) < datetime.fromisoformat(byid[p["game"]]["kick"]), "late lock: nothing saved"
+    assert (D.get("college") or {}).get("picks") == (old.get("college") or {}).get("picks"), "a college pick changed: nothing saved"
     changed = D != old
     if changed or D.get("updated", "")[:10] != stamp[:10]: D["updated"] = stamp; changed = True
     return changed, log
@@ -209,6 +223,8 @@ if __name__ == "__main__":
     print("saved" if changed else "no change")
     if "--check" in sys.argv:
         s = Source(); k = s.now().replace(minute=0, second=0, microsecond=0)+timedelta(hours=6)
+        ev = json.loads(s.get("https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261229&groups=80&limit=200"))["events"]
+        print("college feed:", [(e["shortName"], e["competitions"][0]["status"]["type"]["name"], [t["score"] for t in e["competitions"][0]["competitors"]]) for e in ev])
         print("line file age, hours:", round((s.now()-s.line_time()).total_seconds()/3600, 2)); print("Chicago wind in 6 hours:", s.wind(41.8623, -87.6167, k))
         from model import predict
         g = s.games(); u = g[(g.season >= 2026) & g.home_score.isna() & g.spread_line.notna()].sort_values(["season", "week"])

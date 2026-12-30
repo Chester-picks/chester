@@ -866,5 +866,304 @@
    "wind": 10.0
   }
  ],
- "linesAt": "2026-12-29T15:45:20-05:00"
+ "linesAt": "2026-12-29T15:45:20-05:00",
+ "college": {
+  "note": "Lines from ScoresAndOdds, Dec 29, about 11:40 PM ET.",
+  "games": [
+   {
+    "id": "401874427",
+    "bowl": "Gator Bowl",
+    "home": "Auburn",
+    "away": "Louisville",
+    "kick": "2026-12-30T11:30:00-05:00",
+    "line": 14,
+    "open": 7,
+    "total": 50.5,
+    "chester": -1.9,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874428",
+    "bowl": "Music City Bowl",
+    "home": "Kentucky",
+    "away": "Penn State",
+    "kick": "2026-12-30T15:00:00-05:00",
+    "line": 1.5,
+    "open": 3,
+    "total": 42.5,
+    "chester": -2.2,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874299",
+    "bowl": "Fiesta Bowl, playoff quarterfinal",
+    "home": "Utah",
+    "away": "Miami",
+    "kick": "2026-12-30T19:30:00-05:00",
+    "line": 1.5,
+    "open": -1.5,
+    "total": 63.5,
+    "chester": 2.4,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874429",
+    "bowl": "ReliaQuest Bowl",
+    "home": "Nebraska",
+    "away": "Florida",
+    "kick": "2026-12-31T12:00:00-05:00",
+    "line": -2.5,
+    "open": -2.5,
+    "total": 47.5,
+    "chester": 3.3,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874396",
+    "bowl": "Sun Bowl",
+    "home": "UCLA",
+    "away": "SMU",
+    "kick": "2026-12-31T14:00:00-05:00",
+    "line": 7.5,
+    "open": 4.5,
+    "total": 48.5,
+    "chester": 2.9,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874430",
+    "bowl": "Las Vegas Bowl",
+    "home": "Ole Miss",
+    "away": "USC",
+    "kick": "2026-12-31T15:45:00-05:00",
+    "line": 3.5,
+    "open": -1.5,
+    "total": 67.5,
+    "chester": 1.1,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874431",
+    "bowl": "Texas Bowl",
+    "home": "Missouri",
+    "away": "Baylor",
+    "kick": "2026-12-31T19:30:00-05:00",
+    "line": 3,
+    "open": 7,
+    "total": 42.5,
+    "chester": 2.1,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874320",
+    "bowl": "Cotton Bowl, playoff quarterfinal",
+    "home": "Notre Dame",
+    "away": "Iowa",
+    "kick": "2027-01-01T12:00:00-05:00",
+    "line": 10,
+    "open": 10.5,
+    "total": 43.5,
+    "chester": 8.0,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874342",
+    "bowl": "Peach Bowl, playoff quarterfinal",
+    "home": "Georgia",
+    "away": "BYU",
+    "kick": "2027-01-01T16:00:00-05:00",
+    "line": 17.5,
+    "open": 16.5,
+    "total": 49.5,
+    "chester": 13.3,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874321",
+    "bowl": "Rose Bowl, playoff quarterfinal",
+    "home": "Wake Forest",
+    "away": "Texas",
+    "kick": "2027-01-01T20:00:00-05:00",
+    "line": -3.5,
+    "open": -3.5,
+    "total": 43.5,
+    "chester": 1.7,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874432",
+    "bowl": "Citrus Bowl",
+    "home": "Wisconsin",
+    "away": "Oklahoma",
+    "kick": "2027-01-02T12:00:00-05:00",
+    "line": -2.5,
+    "open": -5.5,
+    "total": 38.5,
+    "chester": -1.0,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874433",
+    "bowl": "First Responder Bowl",
+    "home": "Louisiana Tech",
+    "away": "Memphis",
+    "kick": "2027-01-02T15:30:00-05:00",
+    "line": -10,
+    "open": 2.5,
+    "total": 55.5,
+    "chester": -1.1,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401923399",
+    "bowl": "Arizona Bowl",
+    "home": "North Dakota State",
+    "away": "Ohio",
+    "kick": "2027-01-02T16:30:00-05:00",
+    "line": 10,
+    "open": 10,
+    "total": 44.5,
+    "chester": 11.0,
+    "homeScore": null,
+    "awayScore": null
+   },
+   {
+    "id": "401874395",
+    "bowl": "Liberty Bowl",
+    "home": "LSU",
+    "away": "Iowa State",
+    "kick": "2027-01-02T19:30:00-05:00",
+    "line": 6.5,
+    "open": 6.5,
+    "total": 52.5,
+    "chester": 11.9,
+    "homeScore": null,
+    "awayScore": null
+   }
+  ],
+  "picks": [
+   {
+    "bot": "cfb",
+    "game": "401874427",
+    "kind": "spread",
+    "side": "Louisville",
+    "line": 14,
+    "odds": -110,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "move",
+    "game": "401874427",
+    "kind": "spread",
+    "side": "Auburn",
+    "line": -14,
+    "odds": -110,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874428",
+    "kind": "spread",
+    "side": "Penn State",
+    "line": 1.5,
+    "odds": -105,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874429",
+    "kind": "spread",
+    "side": "Nebraska",
+    "line": 2.5,
+    "odds": -110,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874396",
+    "kind": "spread",
+    "side": "SMU",
+    "line": 7.5,
+    "odds": -105,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "move",
+    "game": "401874430",
+    "kind": "spread",
+    "side": "Ole Miss",
+    "line": -3.5,
+    "odds": -105,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874342",
+    "kind": "spread",
+    "side": "BYU",
+    "line": 17.5,
+    "odds": -115,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874321",
+    "kind": "spread",
+    "side": "Wake Forest",
+    "line": 3.5,
+    "odds": -115,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874433",
+    "kind": "spread",
+    "side": "Louisiana Tech",
+    "line": 10,
+    "odds": -105,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "move",
+    "game": "401874433",
+    "kind": "spread",
+    "side": "Memphis",
+    "line": -10,
+    "odds": -115,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   },
+   {
+    "bot": "cfb",
+    "game": "401874395",
+    "kind": "spread",
+    "side": "LSU",
+    "line": -6.5,
+    "odds": -115,
+    "status": "locked",
+    "at": "2026-12-29T23:40:27-05:00"
+   }
+  ]
+ }
 }
