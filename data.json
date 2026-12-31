@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:02:00-05:00",
+ "updated": "2026-12-31T15:40:04-05:00",
  "week": "2026-17",
  "weekName": "Week 17",
  "note": "Lines, odds and results from nflverse.",
@@ -1020,8 +1020,8 @@
     "open": -2.5,
     "total": 47.5,
     "chester": 3.3,
-    "homeScore": null,
-    "awayScore": null
+    "homeScore": 22,
+    "awayScore": 18
    },
    {
     "id": "401874396",
