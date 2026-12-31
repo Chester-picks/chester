@@ -9,7 +9,7 @@ NFL,2026-16,2026-12-27T16:05:00-05:00,TEN,LV,Two-Point Bot,TEN,3,-112,2026-12-24
 NFL,2026-16,2026-12-28T20:15:00-05:00,NYG,DET,Two-Point Bot,DET,-6,-107,2026-12-24T06:00:00-05:00,10,17,Win,0.935,1
 College,Gator Bowl,2026-12-30T11:30:00-05:00,Louisville,Auburn,College Chester,Louisville,14,-110,2026-12-29T23:40:27-05:00,17,61,Loss,-1,
 College,Gator Bowl,2026-12-30T11:30:00-05:00,Louisville,Auburn,Line-Move Bot,Auburn,-14,-110,2026-12-29T23:40:27-05:00,17,61,Win,0.909,
-College,Music City Bowl,2026-12-30T15:00:00-05:00,Penn State,Kentucky,College Chester,Penn State,1.5,-105,2026-12-29T23:40:27-05:00,,,Open,,
+College,Music City Bowl,2026-12-30T15:00:00-05:00,Penn State,Kentucky,College Chester,Penn State,1.5,-105,2026-12-29T23:40:27-05:00,27,20,Win,0.952,
 College,ReliaQuest Bowl,2026-12-31T12:00:00-05:00,Florida,Nebraska,College Chester,Nebraska,2.5,-110,2026-12-29T23:40:27-05:00,,,Open,,
 College,Sun Bowl,2026-12-31T14:00:00-05:00,SMU,UCLA,College Chester,SMU,7.5,-105,2026-12-29T23:40:27-05:00,,,Open,,
 College,Las Vegas Bowl,2026-12-31T15:45:00-05:00,USC,Ole Miss,Line-Move Bot,Ole Miss,-3.5,-105,2026-12-29T23:40:27-05:00,,,Open,,
