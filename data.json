@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T00:00:09-05:00",
+ "updated": "2027-01-02T08:47:55-05:00",
  "week": "2026-17",
  "weekName": "Week 17",
  "note": "Lines, odds and results from nflverse.",
@@ -290,7 +290,7 @@
    "line": 6.5,
    "total": 43.5,
    "chester": 8.34,
-   "wind": 7.2,
+   "wind": 2.5,
    "windStatus": "preview"
   },
   {
@@ -303,7 +303,7 @@
    "home": "LAC",
    "away": "KC",
    "kick": "2027-01-02T20:00:00-05:00",
-   "line": -7.5,
+   "line": -7,
    "total": 43.5,
    "chester": -5.87,
    "wind": null,
@@ -321,7 +321,7 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": -2.5,
    "total": 45.5,
-   "chester": 0.74,
+   "chester": 0.57,
    "wind": null,
    "windStatus": "roof"
   },
@@ -337,8 +337,8 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": -3.5,
    "total": 45.5,
-   "chester": -2.15,
-   "wind": 3.0,
+   "chester": -0.11,
+   "wind": 5.0,
    "windStatus": "preview"
   },
   {
@@ -353,8 +353,8 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": 6.5,
    "total": 41.5,
-   "chester": 3.85,
-   "wind": 7.0,
+   "chester": 3.68,
+   "wind": 6.8,
    "windStatus": "preview"
   },
   {
@@ -369,7 +369,7 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": 3,
    "total": 53.5,
-   "chester": 5.45,
+   "chester": 5.69,
    "wind": null,
    "windStatus": "roof"
   },
@@ -383,10 +383,10 @@
    "home": "MIA",
    "away": "BUF",
    "kick": "2027-01-03T13:00:00-05:00",
-   "line": -16.5,
+   "line": -15.5,
    "total": 44.5,
-   "chester": -12.05,
-   "wind": 6.0,
+   "chester": -11.49,
+   "wind": 6.8,
    "windStatus": "preview"
   },
   {
@@ -401,8 +401,8 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": -3.5,
    "total": 38.5,
-   "chester": -0.74,
-   "wind": 10.2,
+   "chester": -0.58,
+   "wind": 11.5,
    "windStatus": "preview"
   },
   {
@@ -417,7 +417,7 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": -3.5,
    "total": 40.5,
-   "chester": -1.91,
+   "chester": -1.87,
    "wind": 6.5,
    "windStatus": "preview"
   },
@@ -433,7 +433,7 @@
    "kick": "2027-01-03T13:00:00-05:00",
    "line": -2.5,
    "total": 38.5,
-   "chester": 1.22,
+   "chester": 0.71,
    "wind": 10.0,
    "windStatus": "preview"
   },
@@ -449,7 +449,7 @@
    "kick": "2027-01-03T16:05:00-05:00",
    "line": -4.5,
    "total": 46.5,
-   "chester": -0.75,
+   "chester": 0.35,
    "wind": null,
    "windStatus": "roof"
   },
@@ -465,8 +465,8 @@
    "kick": "2027-01-03T16:25:00-05:00",
    "line": 6,
    "total": 49.5,
-   "chester": 1.21,
-   "wind": 18.8,
+   "chester": 1.17,
+   "wind": 20.0,
    "windStatus": "preview"
   },
   {
@@ -480,9 +480,9 @@
    "away": "PHI",
    "kick": "2027-01-03T16:25:00-05:00",
    "line": 15.5,
-   "total": 38.5,
-   "chester": 15.6,
-   "wind": 7.2,
+   "total": 37.5,
+   "chester": 15.66,
+   "wind": 5.8,
    "windStatus": "preview"
   },
   {
@@ -497,8 +497,8 @@
    "kick": "2027-01-03T20:20:00-05:00",
    "line": -2.5,
    "total": 38.5,
-   "chester": -1.39,
-   "wind": 6.0,
+   "chester": -1.62,
+   "wind": 8.0,
    "windStatus": "preview"
   },
   {
@@ -512,9 +512,9 @@
    "away": "HOU",
    "kick": "2027-01-04T20:15:00-05:00",
    "line": 3.5,
-   "total": 40.5,
+   "total": 41.5,
    "chester": 5.05,
-   "wind": 9.2,
+   "wind": 8.5,
    "windStatus": "preview"
   }
  ],
@@ -627,7 +627,17 @@
    "line": 2.5,
    "odds": -115,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
+  },
+  {
+   "bot": "two",
+   "game": "2026-17-SEA-CAR",
+   "kind": "spread",
+   "side": "CAR",
+   "line": 3.5,
+   "odds": -108,
+   "status": "preview",
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -637,7 +647,7 @@
    "line": 6.5,
    "odds": -110,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -645,29 +655,29 @@
    "kind": "spread",
    "side": "DAL",
    "line": -3,
-   "odds": -106,
+   "odds": -103,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
    "game": "2026-17-BUF-MIA",
    "kind": "spread",
    "side": "MIA",
-   "line": 16.5,
-   "odds": -114,
+   "line": 15.5,
+   "odds": -106,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "four",
    "game": "2026-17-BUF-MIA",
    "kind": "spread",
    "side": "MIA",
-   "line": 16.5,
-   "odds": -114,
+   "line": 15.5,
+   "odds": -106,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -675,9 +685,9 @@
    "kind": "spread",
    "side": "NYJ",
    "line": 3.5,
-   "odds": -104,
+   "odds": -107,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "wind",
@@ -687,7 +697,7 @@
    "line": 38.5,
    "odds": -113,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -697,7 +707,7 @@
    "line": 2.5,
    "odds": -102,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "wind",
@@ -707,7 +717,7 @@
    "line": 38.5,
    "odds": -113,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -717,7 +727,17 @@
    "line": 4.5,
    "odds": -105,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
+  },
+  {
+   "bot": "four",
+   "game": "2026-17-LV-ARI",
+   "kind": "spread",
+   "side": "ARI",
+   "line": 4.5,
+   "odds": -105,
+   "status": "preview",
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "two",
@@ -725,9 +745,9 @@
    "kind": "spread",
    "side": "DET",
    "line": 6,
-   "odds": -114,
+   "odds": -116,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "four",
@@ -735,9 +755,9 @@
    "kind": "spread",
    "side": "DET",
    "line": 6,
-   "odds": -114,
+   "odds": -116,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   },
   {
    "bot": "wind",
@@ -747,10 +767,10 @@
    "line": 49.5,
    "odds": -115,
    "status": "preview",
-   "at": "2027-01-01T11:46:10-05:00"
+   "at": "2027-01-02T08:47:55-05:00"
   }
  ],
- "previewDay": "2027-01-01",
+ "previewDay": "2027-01-02",
  "early": [
   {
    "bot": "two",
@@ -967,9 +987,21 @@
    "at": "2027-01-01T11:46:10-05:00",
    "chester": -0.74,
    "wind": 10.2
+  },
+  {
+   "bot": "two",
+   "game": "2026-17-SEA-CAR",
+   "kind": "spread",
+   "side": "CAR",
+   "line": 3.5,
+   "odds": -108,
+   "status": "early",
+   "at": "2027-01-02T08:47:55-05:00",
+   "chester": -0.11,
+   "wind": 5.0
   }
  ],
- "linesAt": "2027-01-01T11:45:20-05:00",
+ "linesAt": "2027-01-02T08:15:19-05:00",
  "college": {
   "note": "Lines from ScoresAndOdds, Dec 29, about 11:40 PM ET.",
   "games": [
